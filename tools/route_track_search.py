@@ -94,17 +94,16 @@ def find_search_box(page):
 
 
 def do_search(page, keyword: str) -> str:
-    box = find_search_box(page)
-    if box is None:
-        return ""
-    box.click(timeout=5000)
-    box.fill(keyword)
-    box.press("Enter")
+    """六只脚支持直接拼 URL：/search/trip/<类型>/<地域>/<页>/<筛选>/<排序>/?keyword="""
+    from urllib.parse import quote
+
+    url = "https://www.foooooot.com/search/trip/all/1/all/default/descent/?keyword=" + quote(keyword)
+    page.goto(url, wait_until="domcontentloaded", timeout=60000)
     try:
-        page.wait_for_load_state("domcontentloaded", timeout=20000)
+        page.wait_for_load_state("networkidle", timeout=15000)
     except Exception:
         pass
-    time.sleep(3)
+    time.sleep(2)
     return page.url
 
 
@@ -174,16 +173,33 @@ def launch_ctx(p, profile: str):
     raise last_err
 
 
+def probe_6jiao(ctx, keyword: str) -> bool:
+    """用一次搜索请求探登录态：被弹到 /accounts/login/ 就是没登录。"""
+    from urllib.parse import quote
+
+    page = ctx.new_page()
+    try:
+        url = "https://www.foooooot.com/search/trip/all/1/all/default/descent/?keyword=" + quote(keyword)
+        page.goto(url, wait_until="domcontentloaded", timeout=30000)
+        return "/accounts/login" not in page.url
+    except Exception:
+        return False
+    finally:
+        page.close()
+
+
 def main() -> int:
     global _log_file
     ap = argparse.ArgumentParser()
     ap.add_argument("--keywords", default=",".join(DEFAULT_KEYWORDS))
+    ap.add_argument("--sites", default=",".join(SITES.keys()), help="6jiao,2bulu")
     ap.add_argument("--login-timeout", type=int, default=900)
     ap.add_argument("--profile", default=str(PROFILE))
     ap.add_argument("--outdir", default=str(OUTDIR))
     args = ap.parse_args()
 
     keywords = [k.strip() for k in args.keywords.split(",") if k.strip()]
+    wanted = {s.strip() for s in args.sites.split(",") if s.strip()}
     outdir = Path(args.outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     LOGDIR.mkdir(parents=True, exist_ok=True)
@@ -194,6 +210,8 @@ def main() -> int:
         ctx = launch_ctx(p, args.profile)
         pages = {}
         for key, site in SITES.items():
+            if key not in wanted:
+                continue
             page = ctx.new_page()
             page.goto(site["url"], wait_until="domcontentloaded", timeout=60000)
             pages[key] = page
@@ -204,24 +222,26 @@ def main() -> int:
         last_note = 0
         while time.time() < deadline:
             states = {k: login_state(pages[k], SITES[k]["logged_hint"]) for k in pages}
+            if not states.get("6jiao") and "6jiao" in pages:
+                states["6jiao"] = probe_6jiao(ctx, keywords[0])
             if all(states.values()):
-                log("两个站点都检测到登录态，继续。")
+                log("站点都检测到登录态，继续。")
                 break
             if time.time() - last_note > 30:
-                log(f"等待登录… 六只脚={states['6jiao']} 两步路={states['2bulu']}")
+                log("等待登录… " + " ".join(f"{SITES[k]['name']}={v}" for k, v in states.items()))
                 last_note = time.time()
             time.sleep(5)
         else:
             log("登录等待超时，按未登录状态继续（结果可能不全）。")
 
-        for key, site in SITES.items():
+        for key in pages:
+            site = SITES[key]
             page = pages[key]
             log(f"==== {site['name']} ====")
             for kw in keywords:
                 try:
-                    page.goto(site["url"], wait_until="domcontentloaded", timeout=60000)
                     url = do_search(page, kw)
-                    log(f"[{site['name']}] 搜「{kw}」-> {url or '没找到搜索框'}")
+                    log(f"[{site['name']}] 搜「{kw}」-> {url}")
                     dump_page(page, key, kw, outdir)
                 except Exception as e:
                     log(f"[{site['name']}] 搜「{kw}」出错：{e}")
