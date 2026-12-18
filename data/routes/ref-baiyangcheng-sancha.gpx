@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="history-hiking" xmlns="http://www.topografix.com/GPX/1/1">
+<trk><name>白杨城-三岔 史料参考线</name><trkseg>
+  <trkpt lat="35.849700" lon="106.636100"><name>彭阳白杨城</name></trkpt>
+  <trkpt lat="35.896281" lon="106.866074"><name>孟庄村</name></trkpt>
+  <trkpt lat="35.916304" lon="106.916714"><name>石佛崾岘</name></trkpt>
+  <trkpt lat="35.982451" lon="106.986237"><name>唐家塬</name></trkpt>
+  <trkpt lat="36.015921" lon="107.007351"><name>寺庄湾</name></trkpt>
+  <trkpt lat="36.051100" lon="107.045400"><name>三岔</name></trkpt>
+</trkseg></trk>
+</gpx>

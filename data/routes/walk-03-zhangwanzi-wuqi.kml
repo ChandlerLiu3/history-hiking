@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+<name>徒步 03 张湾子—吴起（推测）</name>
+<Placemark><name>张湾子→吴起（头道川，推测）</name><Style><LineStyle><color>ff0000ff</color><width>4</width></LineStyle></Style><LineString><tessellate>1</tessellate><coordinates>107.882416,36.965272,0 108.116933,36.919943,0</coordinates></LineString></Placemark>
+<Placemark><name>起点</name><Point><coordinates>107.882416,36.965272,0</coordinates></Point></Placemark>
+<Placemark><name>终点</name><Point><coordinates>108.116933,36.919943,0</coordinates></Point></Placemark>
+</Document>
+</kml>

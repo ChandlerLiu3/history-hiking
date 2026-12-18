@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+<name>六盘山—延安 驾车连接</name>
+<Placemark><name>固原→六盘山徒步起点</name><Style><LineStyle><color>ffff0000</color><width>3</width></LineStyle></Style><LineString><tessellate>1</tessellate><coordinates>106.280000,36.000000,0 106.141889,35.807942,0</coordinates></LineString></Placemark>
+<Placemark><name>青石嘴→彭阳</name><Style><LineStyle><color>ffff0000</color><width>3</width></LineStyle></Style><LineString><tessellate>1</tessellate><coordinates>106.261396,35.812175,0 106.640167,35.855666,0</coordinates></LineString></Placemark>
+<Placemark><name>彭阳→金鸡坪</name><Style><LineStyle><color>ffff0000</color><width>3</width></LineStyle></Style><LineString><tessellate>1</tessellate><coordinates>106.640167,35.855666,0 106.670173,35.915187,0</coordinates></LineString></Placemark>
+<Placemark><name>乔家渠→三岔</name><Style><LineStyle><color>ffff0000</color><width>3</width></LineStyle></Style><LineString><tessellate>1</tessellate><coordinates>106.749611,35.869422,0 107.045116,36.050973,0</coordinates></LineString></Placemark>
+<Placemark><name>三岔→河连湾</name><Style><LineStyle><color>ffff0000</color><width>3</width></LineStyle></Style><LineString><tessellate>1</tessellate><coordinates>107.045116,36.050973,0 107.185879,36.725677,0</coordinates></LineString></Placemark>
+<Placemark><name>河连湾→铁角城（途经兴隆山/药王洞）</name><Style><LineStyle><color>ffff0000</color><width>3</width></LineStyle></Style><LineString><tessellate>1</tessellate><coordinates>107.185879,36.725677,0 107.626910,36.821815,0</coordinates></LineString></Placemark>
+<Placemark><name>铁角城→张湾子</name><Style><LineStyle><color>ffff0000</color><width>3</width></LineStyle></Style><LineString><tessellate>1</tessellate><coordinates>107.626910,36.821815,0 107.882416,36.965272,0</coordinates></LineString></Placemark>
+<Placemark><name>吴起→延安（途经志丹/子长）</name><Style><LineStyle><color>ffff0000</color><width>3</width></LineStyle></Style><LineString><tessellate>1</tessellate><coordinates>108.116933,36.919943,0 109.490000,36.600000,0</coordinates></LineString></Placemark>
+</Document>
+</kml>
